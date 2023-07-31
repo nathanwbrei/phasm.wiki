@@ -52,4 +52,10 @@ The script:
 ```
 find_mfield_surrogate.py
 ```
-uses optuna to scan the MLP hyper parameters in a smart way. mlflow is running in parallel and recording every hyper parameter and the corresponding performance metrics. This way, one can efficiently optimize the model while keeping track of all models. 
+uses optuna to scan the MLP hyper parameters in a smart way. mlflow (https://mlflow.org/) is running in parallel and recording every hyper parameter and the corresponding performance metrics. This way, one can efficiently optimize the model while keeping track of all models. 
+
+The analysis script:
+```
+analyze_hpo_runs.py
+```
+picks the 5 best and the worst models, trains them for a few more epochs and compares their performance. 
