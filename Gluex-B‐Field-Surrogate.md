@@ -59,3 +59,14 @@ The analysis script:
 analyze_hpo_runs.py
 ```
 picks the 5 best and the worst models, trains them for a few more epochs and compares their performance. 
+
+# Uncertainty Quantification - UQ
+The second folder in the 'Torch_MField_Surrogate' folder is 'UQ' which contains two scripts:
+1. run_uq_model.py	
+2. run_ensemble.py
+
+## The MC Dropout Approach
+The first scripts trains a single model which has the following architecture:
+[bfield_surrogate_uq.pdf](https://github.com/nathanwbrei/phasm/files/12219336/bfield_surrogate_uq.pdf)
+
+Each hidden layer is equipped with an MC dropout layer. The dropout rate is global (i.e. the same for each dropout layer) and a trainable parameter. The design of this model was taken from Malachi Schram and Kishansingh Rajput. The dropout layers are active during the training and evaluation phase which means that the model predictions comes with its own uncertainty. 
