@@ -69,4 +69,32 @@ The second folder in the 'Torch_MField_Surrogate' folder is 'UQ' which contains 
 The first scripts trains a single model which has the following architecture:
 [bfield_surrogate_uq.pdf](https://github.com/nathanwbrei/phasm/files/12219336/bfield_surrogate_uq.pdf)
 
-Each hidden layer is equipped with an MC dropout layer. The dropout rate is global (i.e. the same for each dropout layer) and a trainable parameter. The design of this model was taken from Malachi Schram and Kishansingh Rajput. The dropout layers are active during the training and evaluation phase which means that the model predictions comes with its own uncertainty. 
+Each hidden layer is equipped with an MC dropout layer. The dropout rate is global (i.e. the same for each dropout layer) and a trainable parameter. The design of this model was taken from Malachi Schram and Kishansingh Rajput. The dropout layers are active during the training and evaluation phase which means that the model predictions comes with its own uncertainty: sigma_model. The loss function is then given by:
+```
+loss ~ (y_pred - y_true)^2 / sigma_model^2 + log(sigma_model)
+```
+where:
+```
+y_pred = y_pred_mean + N(0,sigma_model)
+y_pred_mean = mean(y_hat)
+sigma_model = std(y_hat)
+y_hat = sum_{i=1}^N model(x) (N = number of calls)
+```
+To train the MC dropout model, run:
+```
+python run_uq_model.py
+```
+
+## The Ensemble Approach
+Here, N MLP models without dropout are individually initialized and trained simultaneously. The loss function is the same as quoted above, but N denotes the ensemble size. The MLP ensemble is trained via:
+```
+python run_ensemble.py
+```
+
+## Results
+The plot below shows the extracted model uncertainty as a function of the B-Field component and for different ensemble sizes / model calls.
+![sigma_comparison](https://github.com/nathanwbrei/phasm/assets/19531538/da7ed6dc-4d84-49da-a879-00bb1e97c9bf)
+
+Both methods yield similar results and one can nicely see that the model is less certain on Bz which reflects the nature of the magnetic field.
+
+
