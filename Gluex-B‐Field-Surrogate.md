@@ -38,6 +38,15 @@ If nothing crashes, you should see a folder called:
 test_mfield_hpo
 ```
 which contains the hpo results as well as some monitoring plots.
+i) Optimization History
+![hpo_history](https://github.com/nathanwbrei/phasm/assets/19531538/2fe6f4d0-72d5-428a-9dcc-eeecf1574a09)
+
+ii) Hyper Parameter Importance
+![hpo_param_importance](https://github.com/nathanwbrei/phasm/assets/19531538/d3a258c3-0443-4cfc-832c-b0298cd375a6)
+
+iii) Model Comparison
+![residual_comparison](https://github.com/nathanwbrei/phasm/assets/19531538/400612b5-6f63-4a32-88af-5740e2600018)
+
 ## Under the Hood
 The script:
 ```
