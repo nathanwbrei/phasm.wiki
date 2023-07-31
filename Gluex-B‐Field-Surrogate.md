@@ -14,3 +14,33 @@ and navigate to the magnetic field surrogate:
 ```
 cd python/Torch_MField_Surrogate
 ```
+There, you will find two folders:
+1. HPO
+2. UQ
+
+Both will be explained in the following.
+# Hyper Parameter Optimization - HPO
+Entering the first folder:
+```
+cd HPO
+```
+and executing:
+```
+python find_mfield_surrogate.py
+```
+will run the optuna hyper parameter optimization algorithm (https://optuna.org) on the magnetic field surrogate. Once the program has finished, you may want to analyze the resulting data. This is done via:
+```
+python analyze_hpo_runs.py
+```
+## Results
+If nothing crashes, you should see a folder called: 
+```
+test_mfield_hpo
+```
+which contains the hpo results as well as some monitoring plots.
+## Under the Hood
+The script:
+```
+find_mfield_surrogate.py
+```
+uses optuna to scan the MLP hyper parameters in a smart way. mlflow is running in parallel and recording every hyper parameter and the corresponding performance metrics. This way, one can efficiently optimize the model while keeping track of all models. 
